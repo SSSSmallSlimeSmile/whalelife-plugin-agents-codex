@@ -1,5 +1,22 @@
 # 给 Codex：WhaleLife「无头 Codex」怎么调你
 
+
+> **这个仓库是什么**：WhaleLife「无头代理」父插件（`agents`）下的子插件 —— `agents/codex`。
+> 它不是独立插件：代码里 `../../shared/*.ts`（jobs / notify / finish / quota / platform / reconcile）来自父插件 `plugins/agents/shared/`。
+> 装上父插件 `agents` 之后，这个目录落在 `plugins/agents/sub/codex/`，宿主里的 id 就是 `agents/codex`。
+
+## 怎么装
+
+1. 先装父插件「无头代理」（`whalelife-plugin-agents`）。
+2. 再把这个仓库装成子插件（安装 id 写 `agents/codex`，落到 `plugins/agents/sub/codex/`）。
+3. 重新加载 `agents`，在「无头代理」页里能看到「无头 Codex」那张卡，点「打开」进入它自己的页。
+
+## 需要什么
+
+- WhaleLife 宿主 `>=0.1.40 <0.2.0`
+- 本机有 `codex` CLI（走 `codex exec`，非交互）
+- 父插件 `agents` 已装（shared 从这里来）
+
 > 这份说明可以整段贴给 Codex（桌面端或 CLI 里的 AI），用来对齐两边的调用方式。
 
 ## WhaleLife 这边怎么调你
